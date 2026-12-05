@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
@@ -75,44 +75,50 @@
       </g>
 
       <!-- Painel isométrico esquerdo (métricas / gráfico circular) -->
-      <g class="iso-float iso-float--slow" transform="translate(750 215)">
-        <polygon points="0,58 115,-8 115,245 0,311" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.35" stroke-width="1.2" />
-        <!-- Gráfico circular isométrico -->
-        <ellipse cx="58" cy="108" rx="34" ry="44" fill="#50e6ff" fill-opacity="0.10" stroke="#7ceeff" stroke-opacity="0.42" stroke-width="1.2" />
-        <path d="M58 64 A34 44 0 0 1 88 128 L58 108 Z" fill="#50e6ff" fill-opacity="0.28" />
-        <!-- Linhas de telemetria -->
-        <line x1="22" y1="185" x2="92" y2="145" stroke="#9be7ff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
-        <line x1="22" y1="208" x2="74" y2="178" stroke="#50e6ff" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" />
-        <line x1="22" y1="230" x2="86" y2="193" stroke="#50e6ff" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" />
+      <g transform="translate(750 215)">
+        <g class="iso-float iso-float--slow">
+          <polygon points="0,58 115,-8 115,245 0,311" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.35" stroke-width="1.2" />
+          <!-- Gráfico circular isométrico -->
+          <ellipse cx="58" cy="108" rx="34" ry="44" fill="#50e6ff" fill-opacity="0.10" stroke="#7ceeff" stroke-opacity="0.42" stroke-width="1.2" />
+          <path d="M58 64 A34 44 0 0 1 88 128 L58 108 Z" fill="#50e6ff" fill-opacity="0.28" />
+          <!-- Linhas de telemetria -->
+          <line x1="22" y1="185" x2="92" y2="145" stroke="#9be7ff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+          <line x1="22" y1="208" x2="74" y2="178" stroke="#50e6ff" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="22" y1="230" x2="86" y2="193" stroke="#50e6ff" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" />
+        </g>
       </g>
 
       <!-- Painel HUD central translúcido (dashboard + barras de métricas) -->
-      <g class="iso-float" transform="translate(900 185)">
-        <polygon points="0,12 245,154 245,392 0,250" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.4" stroke-width="1.3" />
-        <!-- Barras verticais de telemetria à direita do painel -->
-        <g fill="#50e6ff" fill-opacity="0.35">
-          <polygon points="158,236 168,242 168,314 158,308" />
-          <polygon points="176,220 186,226 186,324 176,318" />
-          <polygon points="194,255 204,261 204,334 194,328" />
-          <polygon points="212,208 222,214 222,344 212,338" />
+      <g transform="translate(900 185)">
+        <g class="iso-float">
+          <polygon points="0,12 245,154 245,392 0,250" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.4" stroke-width="1.3" />
+          <!-- Barras verticais de telemetria à direita do painel -->
+          <g fill="#50e6ff" fill-opacity="0.35">
+            <polygon points="158,236 168,242 168,314 158,308" />
+            <polygon points="176,220 186,226 186,324 176,318" />
+            <polygon points="194,255 204,261 204,334 194,328" />
+            <polygon points="212,208 222,214 222,344 212,338" />
+          </g>
+          <!-- Linhas de status -->
+          <line x1="158" y1="175" x2="220" y2="211" stroke="#b8f1ff" stroke-opacity="0.42" stroke-width="2.2" />
+          <line x1="158" y1="190" x2="205" y2="217" stroke="#50e6ff" stroke-opacity="0.3" stroke-width="2" />
+          <line x1="158" y1="205" x2="214" y2="237" stroke="#50e6ff" stroke-opacity="0.24" stroke-width="2" />
         </g>
-        <!-- Linhas de status -->
-        <line x1="158" y1="175" x2="220" y2="211" stroke="#b8f1ff" stroke-opacity="0.42" stroke-width="2.2" />
-        <line x1="158" y1="190" x2="205" y2="217" stroke="#50e6ff" stroke-opacity="0.3" stroke-width="2" />
-        <line x1="158" y1="205" x2="214" y2="237" stroke="#50e6ff" stroke-opacity="0.24" stroke-width="2" />
       </g>
 
       <!-- Nuvem 3D isométrica central (destaque da capa) -->
-      <g class="iso-float iso-float--cloud" transform="translate(922 332)" filter="url(#softGlow)">
-        <!-- Profundidade 3D -->
-        <path d="M44 108 L156 172 C176 183 196 170 196 146 C196 124 180 100 160 88 C156 54 128 18 96 4 C66 -9 42 8 38 40 C16 34 0 48 0 72 C0 96 18 118 44 108 Z"
-              transform="translate(14 -8)" fill="url(#cloudDepth)" />
-        <!-- Corpo principal da nuvem -->
-        <path d="M44 108 L156 172 C176 183 196 170 196 146 C196 124 180 100 160 88 C156 54 128 18 96 4 C66 -9 42 8 38 40 C16 34 0 48 0 72 C0 96 18 118 44 108 Z"
-              fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.52" stroke-width="1.4" />
-        <!-- Abertura circular central luminosa -->
-        <ellipse cx="96" cy="90" rx="28" ry="38" fill="#071a36" fill-opacity="0.72" stroke="#50e6ff" stroke-opacity="0.82" stroke-width="3" />
-        <ellipse cx="96" cy="90" rx="16" ry="22" fill="none" stroke="#a8ecff" stroke-opacity="0.35" stroke-width="1.2" />
+      <g transform="translate(922 332)" filter="url(#softGlow)">
+        <g class="iso-float iso-float--cloud">
+          <!-- Profundidade 3D -->
+          <path d="M44 108 L156 172 C176 183 196 170 196 146 C196 124 180 100 160 88 C156 54 128 18 96 4 C66 -9 42 8 38 40 C16 34 0 48 0 72 C0 96 18 118 44 108 Z"
+                transform="translate(14 -8)" fill="url(#cloudDepth)" />
+          <!-- Corpo principal da nuvem -->
+          <path d="M44 108 L156 172 C176 183 196 170 196 146 C196 124 180 100 160 88 C156 54 128 18 96 4 C66 -9 42 8 38 40 C16 34 0 48 0 72 C0 96 18 118 44 108 Z"
+                fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.52" stroke-width="1.4" />
+          <!-- Abertura circular central luminosa -->
+          <ellipse cx="96" cy="90" rx="28" ry="38" fill="#071a36" fill-opacity="0.72" stroke="#50e6ff" stroke-opacity="0.82" stroke-width="3" />
+          <ellipse cx="96" cy="90" rx="16" ry="22" fill="none" stroke="#a8ecff" stroke-opacity="0.35" stroke-width="1.2" />
+        </g>
       </g>
 
       <!-- Duto / pipeline conectando nuvem secundária ao cluster -->
@@ -124,11 +130,13 @@
       </g>
 
       <!-- Nuvem secundária à direita -->
-      <g class="iso-float iso-float--slow" transform="translate(1255 152)">
-        <path d="M26 70 L102 114 C116 122 130 113 130 96 C130 80 119 64 105 56 C102 33 84 10 62 2 C42 -6 26 5 23 26 C9 22 0 32 0 48 C0 64 11 76 26 70 Z"
-              fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.45" stroke-width="1.2" />
-        <line x1="56" y1="54" x2="56" y2="72" stroke="#0b2f5c" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" />
-        <line x1="66" y1="60" x2="66" y2="78" stroke="#0b2f5c" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" />
+      <g transform="translate(1255 152)">
+        <g class="iso-float iso-float--slow">
+          <path d="M26 70 L102 114 C116 122 130 113 130 96 C130 80 119 64 105 56 C102 33 84 10 62 2 C42 -6 26 5 23 26 C9 22 0 32 0 48 C0 64 11 76 26 70 Z"
+                fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.45" stroke-width="1.2" />
+          <line x1="56" y1="54" x2="56" y2="72" stroke="#0b2f5c" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" />
+          <line x1="66" y1="60" x2="66" y2="78" stroke="#0b2f5c" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" />
+        </g>
       </g>
 
       <!-- Bloco de servidor / infraestrutura isométrica no canto inferior direito -->
@@ -462,6 +470,6 @@
     <i class="fa-solid fa-chevron-up"></i>
   </button>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
