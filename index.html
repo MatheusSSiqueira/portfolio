@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -50,59 +50,61 @@
       </defs>
 
       <!-- Linhas de circuito isométricas e conexões de rede -->
-      <g class="iso-circuits" stroke="#50e6ff" stroke-opacity="0.22" stroke-width="1.2">
+      <g class="iso-circuits" stroke="#50e6ff" stroke-opacity="0.26" stroke-width="1.2">
         <path d="M740 160 L820 115 L910 165 L910 265" />
         <path d="M685 520 L785 578 L935 492 L1060 564" />
         <path d="M980 210 L1085 150 L1210 222 L1210 340" />
         <path d="M1040 430 L1165 502 L1285 432 L1390 492" />
         <path d="M840 650 L980 730 L1145 635 L1250 695" />
         <path d="M1260 120 L1365 180 L1365 310 L1295 350" />
-        <!-- Pulsos animados de dados -->
-        <path class="data-pulse" d="M740 160 L820 115 L910 165 L910 265" stroke="#50e6ff" stroke-opacity="0.7" stroke-width="1.6" />
-        <path class="data-pulse data-pulse--slow" d="M685 520 L785 578 L935 492 L1060 564" stroke="#7ceeff" stroke-opacity="0.65" stroke-width="1.6" />
-        <path class="data-pulse" d="M1040 430 L1165 502 L1285 432 L1390 492" stroke="#50e6ff" stroke-opacity="0.65" stroke-width="1.5" />
+        <!-- Pulsos luminosos animados de dados -->
+        <path class="data-pulse" d="M740 160 L820 115 L910 165 L910 265" stroke="#8ef2ff" stroke-opacity="0.95" stroke-width="2.4" stroke-linecap="round" filter="url(#softGlow)" />
+        <path class="data-pulse data-pulse--alt" d="M685 520 L785 578 L935 492 L1060 564" stroke="#50e6ff" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" filter="url(#softGlow)" />
+        <path class="data-pulse data-pulse--fast" d="M980 210 L1085 150 L1210 222 L1210 340" stroke="#8ef2ff" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" />
+        <path class="data-pulse" d="M1040 430 L1165 502 L1285 432 L1390 492" stroke="#50e6ff" stroke-opacity="0.95" stroke-width="2.4" stroke-linecap="round" filter="url(#softGlow)" />
+        <path class="data-pulse data-pulse--alt" d="M840 650 L980 730 L1145 635 L1250 695" stroke="#8ef2ff" stroke-opacity="0.85" stroke-width="2.2" stroke-linecap="round" />
       </g>
 
-      <!-- Nós luminosos nas interseções -->
-      <g fill="#50e6ff" fill-opacity="0.55">
-        <circle cx="820" cy="115" r="3" />
-        <circle cx="910" cy="165" r="3" />
-        <circle cx="1085" cy="150" r="3.5" />
-        <circle cx="785" cy="578" r="3" />
-        <circle cx="1165" cy="502" r="3.5" />
-        <circle cx="1285" cy="432" r="3" />
-        <circle cx="980" cy="730" r="3" />
+      <!-- Nós luminosos pulsantes nas interseções -->
+      <g fill="#7ceeff">
+        <circle class="iso-node" cx="820" cy="115" r="3.5" />
+        <circle class="iso-node iso-node--delay1" cx="910" cy="165" r="3.5" />
+        <circle class="iso-node iso-node--delay2" cx="1085" cy="150" r="4" />
+        <circle class="iso-node iso-node--delay1" cx="785" cy="578" r="3.5" />
+        <circle class="iso-node" cx="1165" cy="502" r="4" />
+        <circle class="iso-node iso-node--delay2" cx="1285" cy="432" r="3.5" />
+        <circle class="iso-node iso-node--delay1" cx="980" cy="730" r="3.5" />
       </g>
 
       <!-- Painel isométrico esquerdo (métricas / gráfico circular) -->
       <g transform="translate(750 215)">
         <g class="iso-float iso-float--slow">
-          <polygon points="0,58 115,-8 115,245 0,311" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.35" stroke-width="1.2" />
+          <polygon points="0,58 115,-8 115,245 0,311" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.38" stroke-width="1.2" />
           <!-- Gráfico circular isométrico -->
-          <ellipse cx="58" cy="108" rx="34" ry="44" fill="#50e6ff" fill-opacity="0.10" stroke="#7ceeff" stroke-opacity="0.42" stroke-width="1.2" />
-          <path d="M58 64 A34 44 0 0 1 88 128 L58 108 Z" fill="#50e6ff" fill-opacity="0.28" />
+          <ellipse cx="58" cy="108" rx="34" ry="44" fill="#50e6ff" fill-opacity="0.12" stroke="#7ceeff" stroke-opacity="0.48" stroke-width="1.2" />
+          <path d="M58 64 A34 44 0 0 1 88 128 L58 108 Z" fill="#50e6ff" fill-opacity="0.32" />
           <!-- Linhas de telemetria -->
-          <line x1="22" y1="185" x2="92" y2="145" stroke="#9be7ff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
-          <line x1="22" y1="208" x2="74" y2="178" stroke="#50e6ff" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="22" y1="230" x2="86" y2="193" stroke="#50e6ff" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round" />
+          <line x1="22" y1="185" x2="92" y2="145" stroke="#9be7ff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round" />
+          <line x1="22" y1="208" x2="74" y2="178" stroke="#50e6ff" stroke-opacity="0.36" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="22" y1="230" x2="86" y2="193" stroke="#50e6ff" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" />
         </g>
       </g>
 
       <!-- Painel HUD central translúcido (dashboard + barras de métricas) -->
       <g transform="translate(900 185)">
         <g class="iso-float">
-          <polygon points="0,12 245,154 245,392 0,250" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.4" stroke-width="1.3" />
-          <!-- Barras verticais de telemetria à direita do painel -->
-          <g fill="#50e6ff" fill-opacity="0.35">
-            <polygon points="158,236 168,242 168,314 158,308" />
-            <polygon points="176,220 186,226 186,324 176,318" />
-            <polygon points="194,255 204,261 204,334 194,328" />
-            <polygon points="212,208 222,214 222,344 212,338" />
+          <polygon points="0,12 245,154 245,392 0,250" fill="url(#glassPanel)" stroke="#50e6ff" stroke-opacity="0.44" stroke-width="1.3" />
+          <!-- Barras verticais de telemetria animadas à direita do painel -->
+          <g fill="#50e6ff" fill-opacity="0.45">
+            <polygon class="hud-bar hud-bar--1" points="158,236 168,242 168,314 158,308" />
+            <polygon class="hud-bar hud-bar--2" points="176,220 186,226 186,324 176,318" />
+            <polygon class="hud-bar hud-bar--3" points="194,255 204,261 204,334 194,328" />
+            <polygon class="hud-bar hud-bar--4" points="212,208 222,214 222,344 212,338" />
           </g>
           <!-- Linhas de status -->
-          <line x1="158" y1="175" x2="220" y2="211" stroke="#b8f1ff" stroke-opacity="0.42" stroke-width="2.2" />
-          <line x1="158" y1="190" x2="205" y2="217" stroke="#50e6ff" stroke-opacity="0.3" stroke-width="2" />
-          <line x1="158" y1="205" x2="214" y2="237" stroke="#50e6ff" stroke-opacity="0.24" stroke-width="2" />
+          <line x1="158" y1="175" x2="220" y2="211" stroke="#b8f1ff" stroke-opacity="0.48" stroke-width="2.2" />
+          <line x1="158" y1="190" x2="205" y2="217" stroke="#50e6ff" stroke-opacity="0.34" stroke-width="2" />
+          <line x1="158" y1="205" x2="214" y2="237" stroke="#50e6ff" stroke-opacity="0.28" stroke-width="2" />
         </g>
       </g>
 
@@ -114,10 +116,10 @@
                 transform="translate(14 -8)" fill="url(#cloudDepth)" />
           <!-- Corpo principal da nuvem -->
           <path d="M44 108 L156 172 C176 183 196 170 196 146 C196 124 180 100 160 88 C156 54 128 18 96 4 C66 -9 42 8 38 40 C16 34 0 48 0 72 C0 96 18 118 44 108 Z"
-                fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.52" stroke-width="1.4" />
+                fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.58" stroke-width="1.4" />
           <!-- Abertura circular central luminosa -->
-          <ellipse cx="96" cy="90" rx="28" ry="38" fill="#071a36" fill-opacity="0.72" stroke="#50e6ff" stroke-opacity="0.82" stroke-width="3" />
-          <ellipse cx="96" cy="90" rx="16" ry="22" fill="none" stroke="#a8ecff" stroke-opacity="0.35" stroke-width="1.2" />
+          <ellipse class="cloud-core-ring" cx="96" cy="90" rx="28" ry="38" fill="#071a36" fill-opacity="0.72" stroke="#50e6ff" stroke-opacity="0.9" stroke-width="3" />
+          <ellipse cx="96" cy="90" rx="16" ry="22" fill="none" stroke="#a8ecff" stroke-opacity="0.45" stroke-width="1.2" />
         </g>
       </g>
 
@@ -125,15 +127,16 @@
       <g stroke="url(#pipeGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <path d="M1185 375 L1185 265 Q1185 232 1218 220 L1275 202" />
       </g>
-      <g stroke="#9be7ff" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g stroke="#9be7ff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <path d="M1185 375 L1185 265 Q1185 232 1218 220 L1275 202" />
       </g>
+      <path class="data-pulse data-pulse--fast" d="M1185 375 L1185 265 Q1185 232 1218 220 L1275 202" stroke="#b8f6ff" stroke-opacity="0.95" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#softGlow)" />
 
       <!-- Nuvem secundária à direita -->
       <g transform="translate(1255 152)">
         <g class="iso-float iso-float--slow">
           <path d="M26 70 L102 114 C116 122 130 113 130 96 C130 80 119 64 105 56 C102 33 84 10 62 2 C42 -6 26 5 23 26 C9 22 0 32 0 48 C0 64 11 76 26 70 Z"
-                fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.45" stroke-width="1.2" />
+                fill="url(#cloudBody)" stroke="#a8ecff" stroke-opacity="0.52" stroke-width="1.2" />
           <line x1="56" y1="54" x2="56" y2="72" stroke="#0b2f5c" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" />
           <line x1="66" y1="60" x2="66" y2="78" stroke="#0b2f5c" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" />
         </g>
@@ -142,18 +145,18 @@
       <!-- Bloco de servidor / infraestrutura isométrica no canto inferior direito -->
       <g transform="translate(1248 565)">
         <!-- Topo -->
-        <polygon points="0,48 92,-4 152,30 60,82" fill="#9be7ff" fill-opacity="0.28" stroke="#7ceeff" stroke-opacity="0.45" stroke-width="1.2" />
+        <polygon points="0,48 92,-4 152,30 60,82" fill="#9be7ff" fill-opacity="0.32" stroke="#7ceeff" stroke-opacity="0.48" stroke-width="1.2" />
         <!-- Face esquerda -->
-        <polygon points="0,48 60,82 60,235 0,201" fill="url(#serverFace)" stroke="#50e6ff" stroke-opacity="0.32" stroke-width="1.2" />
+        <polygon points="0,48 60,82 60,235 0,201" fill="url(#serverFace)" stroke="#50e6ff" stroke-opacity="0.36" stroke-width="1.2" />
         <!-- Face direita -->
-        <polygon points="60,82 152,30 152,183 60,235" fill="#0d3263" fill-opacity="0.38" stroke="#50e6ff" stroke-opacity="0.35" stroke-width="1.2" />
-        <!-- Slots de rack e LEDs -->
-        <line x1="76" y1="102" x2="136" y2="68" stroke="#50e6ff" stroke-opacity="0.48" stroke-width="2.2" />
-        <line x1="76" y1="126" x2="136" y2="92" stroke="#50e6ff" stroke-opacity="0.40" stroke-width="2.2" />
-        <line x1="76" y1="150" x2="136" y2="116" stroke="#50e6ff" stroke-opacity="0.34" stroke-width="2.2" />
-        <line x1="76" y1="174" x2="136" y2="140" stroke="#50e6ff" stroke-opacity="0.28" stroke-width="2.2" />
-        <circle cx="24" cy="96" r="3" fill="#50e6ff" fill-opacity="0.7" />
-        <circle cx="38" cy="104" r="3" fill="#50e6ff" fill-opacity="0.5" />
+        <polygon points="60,82 152,30 152,183 60,235" fill="#0d3263" fill-opacity="0.42" stroke="#50e6ff" stroke-opacity="0.38" stroke-width="1.2" />
+        <!-- Slots de rack e LEDs pulsantes -->
+        <line x1="76" y1="102" x2="136" y2="68" stroke="#50e6ff" stroke-opacity="0.52" stroke-width="2.2" />
+        <line x1="76" y1="126" x2="136" y2="92" stroke="#50e6ff" stroke-opacity="0.44" stroke-width="2.2" />
+        <line x1="76" y1="150" x2="136" y2="116" stroke="#50e6ff" stroke-opacity="0.38" stroke-width="2.2" />
+        <line x1="76" y1="174" x2="136" y2="140" stroke="#50e6ff" stroke-opacity="0.30" stroke-width="2.2" />
+        <circle class="server-led" cx="24" cy="96" r="3.5" fill="#50e6ff" />
+        <circle class="server-led server-led--delay" cx="38" cy="104" r="3.5" fill="#7ceeff" />
       </g>
     </svg>
   </div>
@@ -470,6 +473,6 @@
     <i class="fa-solid fa-chevron-up"></i>
   </button>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
