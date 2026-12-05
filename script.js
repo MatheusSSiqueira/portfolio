@@ -86,21 +86,16 @@ document.querySelectorAll('.stat-n[data-target]').forEach(el => counterObserver.
 ────────────────────────────────────────────────── */
 const navItems = document.querySelectorAll('#navLinks a');
 
-new IntersectionObserver((entries) => {
+const navObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       const id = entry.target.id;
       navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
     }
   });
-}, { rootMargin: '-40% 0px -55% 0px' })
-.observe && document.querySelectorAll('section[id], footer[id]')
-  .forEach(s => new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting)
-        navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' }).observe(s));
+}, { rootMargin: '-40% 0px -55% 0px' });
+
+document.querySelectorAll('section[id], footer[id]').forEach(s => navObserver.observe(s));
 
 
 /* ──────────────────────────────────────────────────

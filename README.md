@@ -61,7 +61,8 @@ portfolio/
 | Microsoft Azure Fundamentals (AZ-900) | Microsoft | Abr/2026 |
 | Imersão Digital — Skills do Futuro (125h) | Santander · Alura · FIAP | Jul/2026 |
 | English for IT: Describing and Comparing | Cisco Networking Academy | Fev/2026 |
-| Pensamento Computacional (6h) | Fundação Bradesco | Jun/2025 |
+| Construindo o seu Futuro Tech com o Grupo Santander (1h30) | DIO · Universia · Santander | Mai/2026 |
+| GitHub Copilot — Código na Prática (12h) | DIO · GitHub | Jan/2026 |
 
 ---
 
