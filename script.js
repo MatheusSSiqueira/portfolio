@@ -126,3 +126,29 @@ if (repoEl) {
     })
     .catch(() => {}); // falha silenciosa — mantém valor padrão
 }
+
+
+/* ──────────────────────────────────────────────────
+   8. PARALAXE INTERATIVA — plano de fundo isométrico
+────────────────────────────────────────────────── */
+const bgSvg = document.querySelector('.bg-iso-svg');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (bgSvg && !prefersReducedMotion) {
+  let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    targetX = -nx * 14;
+    targetY = -ny * 10;
+  }, { passive: true });
+
+  (function animateParallax() {
+    const scrollOffset = Math.min(window.scrollY * 0.025, 22);
+    currentX += (targetX - currentX) * 0.06;
+    currentY += (targetY - scrollOffset - currentY) * 0.06;
+    bgSvg.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+    requestAnimationFrame(animateParallax);
+  })();
+}

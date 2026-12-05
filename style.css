@@ -50,46 +50,94 @@ a:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
 
 .bg-iso-svg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.62;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0.95) 100%);
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0.95) 100%);
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  opacity: 0.78;
+  will-change: transform;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.78) 45%, rgba(0, 0, 0, 1) 100%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.78) 45%, rgba(0, 0, 0, 1) 100%);
 }
 
 .iso-float {
-  animation: isoFloat 11s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
+  animation: isoFloat 5.5s ease-in-out infinite;
 }
 .iso-float--slow {
-  animation-duration: 14s;
-  animation-delay: -3s;
+  animation-duration: 7s;
+  animation-delay: -2s;
 }
 .iso-float--cloud {
-  animation-duration: 9.5s;
-  animation-delay: -1.5s;
+  animation-duration: 4.6s;
+  animation-delay: -1s;
 }
 
 .data-pulse {
-  stroke-dasharray: 28 240;
-  animation: dataPulse 7s linear infinite;
+  stroke-dasharray: 46 340;
+  animation: dataPulse 3.8s linear infinite;
 }
-.data-pulse--slow {
-  stroke-dasharray: 22 280;
-  animation-duration: 10s;
-  animation-delay: -4s;
+.data-pulse--alt {
+  stroke-dasharray: 38 360;
+  animation-duration: 4.6s;
+  animation-delay: -1.8s;
+}
+.data-pulse--fast {
+  stroke-dasharray: 34 260;
+  animation-duration: 2.8s;
+  animation-delay: -0.9s;
+}
+
+.iso-node {
+  animation: nodePulse 2.8s ease-in-out infinite;
+}
+.iso-node--delay1 { animation-delay: -0.9s; }
+.iso-node--delay2 { animation-delay: -1.8s; }
+
+.cloud-core-ring {
+  animation: ringPulse 3.2s ease-in-out infinite;
+}
+
+.hud-bar {
+  animation: barPulse 3.4s ease-in-out infinite;
+}
+.hud-bar--2 { animation-delay: -0.8s; }
+.hud-bar--3 { animation-delay: -1.6s; }
+.hud-bar--4 { animation-delay: -2.4s; }
+
+.server-led {
+  animation: ledBlink 1.8s ease-in-out infinite;
+}
+.server-led--delay {
+  animation-delay: -0.9s;
 }
 
 @keyframes isoFloat {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-7px); }
+  50%      { transform: translateY(-16px); }
 }
 
 @keyframes dataPulse {
-  from { stroke-dashoffset: 268; }
+  from { stroke-dashoffset: 386; }
   to   { stroke-dashoffset: 0; }
+}
+
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+@keyframes ringPulse {
+  0%, 100% { stroke-opacity: 0.55; }
+  50%      { stroke-opacity: 1; }
+}
+
+@keyframes barPulse {
+  0%, 100% { opacity: 0.32; }
+  50%      { opacity: 0.88; }
+}
+
+@keyframes ledBlink {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 1; }
 }
 
 header, main, footer {
@@ -569,7 +617,7 @@ footer {
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .iso-float, .data-pulse { animation: none; }
+  .iso-float, .data-pulse, .iso-node, .cloud-core-ring, .hud-bar, .server-led { animation: none; }
 }
 
 /* ── RESPONSIVO ──────────────────────────────── */
