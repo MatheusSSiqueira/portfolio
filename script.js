@@ -1,13 +1,15 @@
 'use strict';
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ──────────────────────────────────────────────────
    1. TYPEWRITER — cicla frases no hero
 ────────────────────────────────────────────────── */
 const phrases = [
-  '"Cloud Computing | DevOps | Infraestrutura como Código."',
-  '"Do ambiente corporativo à nuvem Azure."',
-  '"Automação, resiliência e entrega contínua."',
-  '"Construindo a ponte entre código e nuvem."',
+  '"Automação, CI/CD, Docker e GitHub Actions."',
+  '"Estudante de TI · Microsoft Azure AZ-900."',
+  '"Python, FastAPI, testes e pipelines CI/CD."',
+  '"Um commit de cada vez rumo à nuvem."',
 ];
 
 let phraseIdx = 0, charIdx = 0, deleting = false;
@@ -15,6 +17,10 @@ const typeEl  = document.getElementById('typewriter');
 
 function type() {
   if (!typeEl) return;
+  if (prefersReducedMotion) {
+    typeEl.textContent = phrases[0];
+    return;
+  }
   const current = phrases[phraseIdx];
   typeEl.textContent = deleting
     ? current.substring(0, charIdx - 1)
@@ -50,21 +56,30 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.08 });
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 
 /* ──────────────────────────────────────────────────
-   4. CONTADOR ANIMADO — incrementa com easing
+   4. CONTADOR ANIMADO — nunca exibe 0 estático
 ────────────────────────────────────────────────── */
-function animateCount(el, target, duration = 1200) {
+function animateCount(el, target, duration = 900) {
+  if (prefersReducedMotion) {
+    el.textContent = target;
+    el.classList.add('counted');
+    return;
+  }
+  const from = Math.max(1, Math.floor(target * 0.4));
   const start = performance.now();
   (function update(now) {
     const p = Math.min((now - start) / duration, 1);
-    el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
+    el.textContent = Math.round(from + (1 - Math.pow(1 - p, 3)) * (target - from));
     if (p < 1) requestAnimationFrame(update);
-    else el.classList.add('counted');
+    else {
+      el.textContent = target;
+      el.classList.add('counted');
+    }
   })(start);
 }
 
@@ -72,13 +87,20 @@ const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       const el = entry.target;
-      animateCount(el, parseInt(el.dataset.target, 10));
+      const target = parseInt(el.dataset.target, 10);
+      if (!Number.isNaN(target)) animateCount(el, target);
       counterObserver.unobserve(el);
     }
   });
-}, { threshold: 0.5 });
+}, { threshold: 0.25 });
 
-document.querySelectorAll('.stat-n[data-target]').forEach(el => counterObserver.observe(el));
+document.querySelectorAll('.stat-n[data-target]').forEach(el => {
+  // Garante valor real visível imediatamente mesmo antes de rolar
+  if (!el.textContent.trim() || el.textContent.trim() === '0') {
+    el.textContent = el.dataset.target;
+  }
+  counterObserver.observe(el);
+});
 
 
 /* ──────────────────────────────────────────────────
@@ -110,7 +132,6 @@ backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'sm
 
 /* ──────────────────────────────────────────────────
    7. GITHUB API — atualiza contagem de repos em tempo real
-   Conecta ao README principal do perfil MatheusSSiqueira
 ────────────────────────────────────────────────── */
 const repoEl = document.querySelector('.stat-n[data-key="repos"]');
 
@@ -118,13 +139,12 @@ if (repoEl) {
   fetch('https://api.github.com/users/MatheusSSiqueira')
     .then(r => r.ok ? r.json() : null)
     .then(data => {
-      if (!data) return;
+      if (!data || typeof data.public_repos !== 'number') return;
       const real = data.public_repos;
       repoEl.dataset.target = real;
-      // Se o contador já rodou, atualiza direto
-      if (repoEl.classList.contains('counted')) repoEl.textContent = real;
+      repoEl.textContent = real;
     })
-    .catch(() => {}); // falha silenciosa — mantém valor padrão
+    .catch(() => {}); // falha silenciosa — mantém valor real inicial
 }
 
 
@@ -132,7 +152,6 @@ if (repoEl) {
    8. PARALAXE INTERATIVA — plano de fundo isométrico
 ────────────────────────────────────────────────── */
 const bgSvg = document.querySelector('.bg-iso-svg');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (bgSvg && !prefersReducedMotion) {
   let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
