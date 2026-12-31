@@ -7,9 +7,9 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 ────────────────────────────────────────────────── */
 const phrases = [
   '"Automação, CI/CD, Docker e GitHub Actions."',
-  '"Confiabilidade operacional, redes e Azure AZ-900."',
-  '"Pipelines reprodutíveis, testes e DevSecOps."',
-  '"Entregas técnicas delimitadas sob demanda."',
+  '"Estudante de TI · Microsoft Azure AZ-900."',
+  '"Python, FastAPI, testes e pipelines CI/CD."',
+  '"Um commit de cada vez rumo à nuvem."',
 ];
 
 let phraseIdx = 0, charIdx = 0, deleting = false;

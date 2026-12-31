@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfólio de Matheus Siqueira — Cloud & DevOps Júnior | Automação, CI/CD, Docker, GitHub Actions, Azure AZ-900 e entregas técnicas sob demanda (99Freelas)." />
+  <meta name="description" content="Portfólio de Matheus Siqueira — Estudante de TI focado em Cloud & DevOps Júnior, automação, CI/CD, Docker, GitHub Actions e Microsoft Azure AZ-900." />
   <title>Matheus Siqueira | Cloud &amp; DevOps Júnior</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2350e6ff'%3EMS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
 
@@ -169,22 +169,21 @@
       <img class="avatar" src="Matheus.jpg" alt="Foto de Matheus de Souza Siqueira" />
       <h1 class="hero-name">Matheus <span class="hl">Siqueira</span></h1>
       <p class="hero-role">
-        <strong>Cloud &amp; DevOps Júnior</strong> &nbsp;|&nbsp; Automação, CI/CD e Infraestrutura (<strong>Azure AZ-900</strong>)
+        <strong>Estudante de TI · Cloud &amp; DevOps Júnior</strong> &nbsp;|&nbsp; Automação, CI/CD e Nuvem (<strong>Azure AZ-900</strong>)
       </p>
       <!-- Typewriter — frases animadas via script.js -->
       <p class="hero-tagline" id="typewriter" aria-live="polite"></p>
       <p class="hero-bio">
-        Profissional de TI com base em operação corporativa, Linux/Windows Server e redes, focado em automação de
-        fluxos, conteinerização (<strong>Docker</strong>), <em>pipelines</em> (<strong>GitHub Actions</strong>) e
-        integração de APIs. Atuação em engenharia de confiabilidade inicial e entregas técnicas sob demanda
-        (<strong>99Freelas</strong>).
+        Estudante de TI em início de carreira em <strong>Cloud &amp; DevOps Júnior</strong>, certificado
+        <strong>Microsoft Azure AZ-900</strong>, desenvolvendo projetos práticos com <strong>Python</strong>,
+        <strong>Docker</strong>, <strong>GitHub Actions</strong> e integração de APIs.
       </p>
       <div class="hero-cta">
         <a href="https://github.com/MatheusSSiqueira" target="_blank" rel="noopener" class="btn btn-primary">
           <i class="fa-brands fa-github"></i> Repositórios &amp; Pipelines
         </a>
-        <a href="#contato" class="btn btn-outline">
-          <i class="fa-solid fa-file-signature"></i> Solicitar Escopo / Orçamento Técnico
+        <a href="https://www.linkedin.com/in/matheus-de-souza-siqueira" target="_blank" rel="noopener" class="btn btn-outline">
+          <i class="fa-brands fa-linkedin"></i> LinkedIn
         </a>
       </div>
     </div>
@@ -193,10 +192,10 @@
 
   <main>
 
-    <!-- 1. Projetos — Vitrine Principal & Secundária (Evidência Técnica Primeiro) -->
+    <!-- 1. Projetos — Vitrine Principal & Secundária -->
     <section id="projetos" class="container reveal">
       <p class="section-label">// projetos &amp; evidências técnicas</p>
-      <h2>Vitrine de Automação, CI/CD &amp; Deploy</h2>
+      <h2>Projetos em Destaque</h2>
 
       <div class="projects-featured">
 
@@ -210,15 +209,11 @@
           <div class="project-spec">
             <div class="spec-item">
               <span class="spec-label">Problema</span>
-              <p>Orquestrar tarefas no Trello a partir de linguagem natural com diagnóstico prévio de rede e proteção contra payloads malformados antes da chamada externa.</p>
+              <p>Orquestrar tarefas no Trello a partir de linguagem natural com diagnóstico prévio de rede e validação de payloads antes das chamadas externas.</p>
             </div>
             <div class="spec-item">
               <span class="spec-label">Arquitetura / Automação</span>
               <p>Orquestração modular em Python (Google ADK + Gemini) com verificação de conectividade (<code>net_inspector</code>), validação de payloads via JSON Schema (<code>json_hub</code>), CLI (<code>doctor</code>), <code>Docker</code>/<code>Makefile</code>, testes por componente (<code>pytest</code>), <code>CodeQL</code> e <em>pre-commit</em>.</p>
-            </div>
-            <div class="spec-item spec-item--freelance">
-              <span class="spec-label">Escopo 99Freelas</span>
-              <p>Automação de rotinas operacionais, integrações de API/Kanban e diagnósticos automatizados de conectividade.</p>
             </div>
           </div>
 
@@ -261,15 +256,11 @@
           <div class="project-spec">
             <div class="spec-item">
               <span class="spec-label">Problema</span>
-              <p>Entregar uma aplicação web assistida por IA com disponibilidade previsível, contingência determinística em caso de indisponibilidade externa e deploy reprodutível.</p>
+              <p>Entregar uma aplicação web de teste vocacional assistida por IA com contingência determinística em caso de indisponibilidade da API externa e deploy reprodutível.</p>
             </div>
             <div class="spec-item">
               <span class="spec-label">Arquitetura / Automação</span>
               <p>API em <code>FastAPI</code> com fallback entre modelos e modo por regras, empacotamento em <code>Docker</code> e <code>docker-compose</code>, workflows <code>ci.yml</code> e <code>deploy-check.yml</code>, guia <code>DEPLOY.md</code> e testes de integração (<code>test_main.py</code>).</p>
-            </div>
-            <div class="spec-item spec-item--freelance">
-              <span class="spec-label">Escopo 99Freelas</span>
-              <p>Empacotamento de serviços web, pipelines de validação automatizada e deploy reprodutível em nuvem.</p>
             </div>
           </div>
 
@@ -304,14 +295,14 @@
 
       <!-- Ordem 3: Arquivado em "Outros" — Evidência Auxiliar de Entrega Estática -->
       <div class="projects-other reveal">
-        <p class="other-heading">// outros projetos · evidência auxiliar de entrega estática</p>
+        <p class="other-heading">// outros projetos · entrega estática &amp; ci/cd</p>
         <article class="project-card project-card--compact">
           <div class="compact-main">
             <div>
               <h3>Manual do Eleitor 2026</h3>
               <p>
                 <strong>Problema:</strong> disponibilizar um guia eleitoral leve e acessível.
-                <strong>Arquitetura/Automação:</strong> página estática em HTML/CSS/JS com acessibilidade (Web Speech API, alto contraste e teclado) e <em>pipeline</em> de validação + publicação contínua via <code>GitHub Actions</code> e <code>GitHub Pages</code>.
+                <strong>Arquitetura/Automação:</strong> página estática em HTML/CSS/JS com acessibilidade (Web Speech API, alto contraste e navegação por teclado) e <em>pipeline</em> de validação + publicação via <code>GitHub Actions</code> e <code>GitHub Pages</code>.
               </p>
             </div>
             <div class="project-actions">
@@ -333,10 +324,10 @@
       </div>
     </section>
 
-    <!-- 2. Stack Técnica (agrupada por função) -->
+    <!-- 2. Stack Técnica (somente tecnologias presentes nos projetos e certificações) -->
     <section id="habilidades" class="container reveal">
       <p class="section-label">// stack técnica</p>
-      <h2>Competências por Função</h2>
+      <h2>Tecnologias Utilizadas nos Projetos</h2>
       <div class="skills-grid skills-grid--3">
 
         <div class="skill-group reveal">
@@ -352,24 +343,25 @@
         </div>
 
         <div class="skill-group reveal">
-          <p class="skill-title">☁️ Cloud &amp; SO</p>
+          <p class="skill-title">☁️ Cloud &amp; Deploy</p>
           <div class="tags">
             <span class="tag">Azure (AZ-900)</span>
-            <span class="tag">Linux</span>
-            <span class="tag">Windows Server</span>
-            <span class="tag">Redes</span>
             <span class="tag">Vercel</span>
+            <span class="tag">Render</span>
+            <span class="tag">GitHub Pages</span>
+            <span class="tag">TCP/IP</span>
           </div>
         </div>
 
         <div class="skill-group reveal">
-          <p class="skill-title">💻 Código &amp; Integração</p>
+          <p class="skill-title">💻 Código &amp; Ferramentas</p>
           <div class="tags">
             <span class="tag">Python</span>
             <span class="tag">FastAPI</span>
-            <span class="tag">Bash</span>
-            <span class="tag">SQL</span>
-            <span class="tag">APIs REST/Webhooks</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">GitHub Copilot</span>
           </div>
         </div>
 
@@ -444,10 +436,10 @@
       </div>
     </section>
 
-    <!-- 4. Artigos — Governança, Conformidade e Decisão Técnica -->
+    <!-- 4. Artigos -->
     <section id="artigos" class="container reveal">
-      <p class="section-label">// governança &amp; publicações</p>
-      <h2>Artigos Técnicos</h2>
+      <p class="section-label">// publicações</p>
+      <h2>Artigos</h2>
 
       <article class="article-card reveal">
         <div class="article-meta">
@@ -456,9 +448,8 @@
         </div>
         <h3>DevOps, IA e o Fator Humano: Um Papel Ético e Ágil para Quem Atua na Infraestrutura</h3>
         <p class="article-excerpt">
-          Sustentação prática sobre governança técnica, conformidade (<strong>LGPD</strong>, EU AI Act e PL 2338/2023)
-          e tomada de decisão em Cloud e DevOps: como traduzir requisitos regulatórios e agilidade em rastreabilidade,
-          auditoria de pipelines e arquiteturas seguras centradas nas pessoas.
+          Artigo sobre governança técnica, conformidade (<strong>LGPD</strong>, EU AI Act e PL 2338/2023)
+          e o papel de quem atua com Cloud e DevOps no uso responsável de Inteligência Artificial.
         </p>
         <div class="article-footer">
           <div class="tags">
@@ -478,13 +469,13 @@
 
     <!-- 5. Sobre & Métricas Reais -->
     <section id="sobre" class="container reveal">
-      <p class="section-label">// perfil operacional</p>
-      <h2>Base Corporativa &amp; Métricas</h2>
+      <p class="section-label">// sobre</p>
+      <h2>Trajetória &amp; Métricas</h2>
       <p class="section-text">
-        Com vivência em operação corporativa (gestão de fluxos e CRUDs no sistema Kero Ótica e controle técnico de
-        qualidade), aplico disciplina operacional, automação e governança para construir ambientes reprodutíveis em
-        Linux, Windows Server e nuvem Azure — unindo entregas confiáveis para equipes de engenharia e projetos
-        delimitados sob demanda.
+        Estudante de TI em transição para a área de <strong>Cloud &amp; DevOps Júnior</strong>, certificado
+        <strong>Microsoft Azure AZ-900</strong> e integrante do programa <strong>DIO Campus Expert</strong>.
+        Atualmente atuo no setor óptico operando o sistema de dados Kero Ótica (fluxos e CRUDs) e o controle
+        técnico de lentes e óculos, enquanto construo projetos práticos em Python, Docker e GitHub Actions.
       </p>
 
       <!-- Contadores já inicializados com valores reais (nunca 0 estático) -->
@@ -502,51 +493,26 @@
 
   </main>
 
-  <!-- Footer + Bloco de Escopo Sob Demanda (99Freelas) & Contato -->
+  <!-- Footer -->
   <footer id="contato">
     <div class="container">
-
-      <div class="freelance-cta">
-        <p class="section-label">// entregas sob demanda · 99freelas</p>
-        <h2>Solicitar Escopo / Orçamento Técnico</h2>
-        <p class="freelance-desc">
-          Entregas técnicas delimitadas com <strong>prazo definido</strong>, documentação de
-          <strong>variáveis de ambiente</strong>, <strong>logs estruturados</strong> e
-          <strong>critérios objetivos de aceite</strong> — ideais para automação em Python, APIs,
-          conteinerização Docker e pipelines GitHub Actions.
-        </p>
-        <div class="freelance-actions">
-          <a href="mailto:matheuspaivasiqueira@gmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20Escopo%20T%C3%A9cnico%20%E2%80%94%20Cloud%20%26%20DevOps%20%2F%2099Freelas"
-             class="btn btn-primary">
-            <i class="fa-solid fa-envelope"></i> Enviar Escopo por E-mail
-          </a>
-          <a href="https://www.linkedin.com/in/matheus-de-souza-siqueira"
-             target="_blank" rel="noopener" class="btn btn-outline">
-            <i class="fa-brands fa-linkedin"></i> Conversar no LinkedIn
-          </a>
-        </div>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/matheus-de-souza-siqueira"
+           target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/MatheusSSiqueira"
+           target="_blank" rel="noopener" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="mailto:matheuspaivasiqueira@gmail.com" aria-label="E-mail">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
       </div>
-
-      <div class="footer-bottom">
-        <div class="footer-social">
-          <a href="https://www.linkedin.com/in/matheus-de-souza-siqueira"
-             target="_blank" rel="noopener" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/MatheusSSiqueira"
-             target="_blank" rel="noopener" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-          <a href="mailto:matheuspaivasiqueira@gmail.com" aria-label="E-mail">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-        </div>
-        <p class="footer-email">
-          <a href="mailto:matheuspaivasiqueira@gmail.com">matheuspaivasiqueira@gmail.com</a>
-        </p>
-        <p class="copyright">© 2026 Matheus de Souza Siqueira · Nova Iguaçu, RJ</p>
-      </div>
-
+      <p class="footer-email">
+        <a href="mailto:matheuspaivasiqueira@gmail.com">matheuspaivasiqueira@gmail.com</a>
+      </p>
+      <p class="copyright">© 2026 Matheus de Souza Siqueira · Nova Iguaçu, RJ</p>
     </div>
   </footer>
 
@@ -554,6 +520,6 @@
     <i class="fa-solid fa-chevron-up"></i>
   </button>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
