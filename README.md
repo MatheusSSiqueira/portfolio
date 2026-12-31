@@ -21,7 +21,7 @@
 | Ordem | Projeto | Demo | Repositório & CI |
 |---|---|---|---|
 | **1** | **Pulseboard-AI** — Orquestração em Python (Google ADK + Gemini), `net_inspector`, `json_hub`, CLI, Docker, Makefile, `pytest`, CodeQL e `pre-commit` | [Vercel](https://pulseboard-ai-web.vercel.app/) | [Repo](https://github.com/MatheusSSiqueira/Pulseboard-AI) · [CI & CodeQL](https://github.com/MatheusSSiqueira/Pulseboard-AI/actions) |
-| **2** | **UCM — Ultimate Carreira Marvel** — API FastAPI com fallback determinístico, Docker, `docker-compose`, `ci.yml`, `deploy-check.yml` e testes de integração | [Render](https://ucm-ultimate-carreira-marvel.onrender.com/) | [Repo](https://github.com/MatheusSSiqueira/UCM-Ultimate-Carreira-Marvel) · [CI](https://github.com/MatheusSSiqueira/UCM-Ultimate-Carreira-Marvel/actions) |
+| **2** | **UCM — Ultimate Carreira Marvel** — API FastAPI (Python 3.12) com fallback determinístico, `Dockerfile` multi-stage (não-root + `HEALTHCHECK`), `docker-compose`, `vercel.json`, `ci.yml` e `deploy-check.yml` | [Vercel](https://ucm-ultimate-carreira-marvel.vercel.app/) | [Repo](https://github.com/MatheusSSiqueira/UCM-Ultimate-Carreira-Marvel) · [CI](https://github.com/MatheusSSiqueira/UCM-Ultimate-Carreira-Marvel/actions) |
 | **3** | **Manual do Eleitor 2026** *(Outros)* — Guia web estático acessível com validação e deploy via GitHub Actions + GitHub Pages | [GitHub Pages](https://matheusssiqueira.github.io/Manual-do-Eleitor-2026/) | [Repo](https://github.com/MatheusSSiqueira/Manual-do-Eleitor-2026) · [CI](https://github.com/MatheusSSiqueira/Manual-do-Eleitor-2026/actions) |
 
 ---

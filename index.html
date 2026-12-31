@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
@@ -260,7 +260,7 @@
             </div>
             <div class="spec-item">
               <span class="spec-label">Arquitetura / Automação</span>
-              <p>API em <code>FastAPI</code> com fallback entre modelos e modo por regras, empacotamento em <code>Docker</code> e <code>docker-compose</code>, workflows <code>ci.yml</code> e <code>deploy-check.yml</code>, guia <code>DEPLOY.md</code> e testes de integração (<code>test_main.py</code>).</p>
+              <p>API em <code>FastAPI</code> (Python 3.12) com fallback entre modelos e modo por regras, <code>Dockerfile</code> multi-stage (usuário não-root e <code>HEALTHCHECK</code> em <code>/api/v1/health</code>), <code>docker-compose</code>, <code>vercel.json</code>, workflows <code>ci.yml</code> e <code>deploy-check.yml</code> (<code>ruff</code>, <code>pytest</code>, <code>pip-audit</code>, contraste WCAG e smoke test do contêiner) e guia <code>DEPLOY.md</code>.</p>
             </div>
           </div>
 
@@ -268,6 +268,7 @@
             <span class="tag">FastAPI</span>
             <span class="tag">Docker</span>
             <span class="tag">Docker Compose</span>
+            <span class="tag">Vercel</span>
             <span class="tag">GitHub Actions</span>
             <span class="tag">pytest</span>
           </div>
@@ -275,9 +276,9 @@
           <div class="project-evidence">
             <span class="evidence-label">Evidência de Execução</span>
             <div class="project-actions">
-              <a href="https://ucm-ultimate-carreira-marvel.onrender.com/"
+              <a href="https://ucm-ultimate-carreira-marvel.vercel.app/"
                  target="_blank" rel="noopener" class="project-link project-link--app">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo (Render)
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Demo (Vercel)
               </a>
               <a href="https://github.com/MatheusSSiqueira/UCM-Ultimate-Carreira-Marvel"
                  target="_blank" rel="noopener" class="project-link">
@@ -347,7 +348,6 @@
           <div class="tags">
             <span class="tag">Azure (AZ-900)</span>
             <span class="tag">Vercel</span>
-            <span class="tag">Render</span>
             <span class="tag">GitHub Pages</span>
             <span class="tag">TCP/IP</span>
           </div>
@@ -520,6 +520,6 @@
     <i class="fa-solid fa-chevron-up"></i>
   </button>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
